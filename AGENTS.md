@@ -3,7 +3,7 @@
 ## Qué es
 Monorepo Python de utilidades GIS del Port: GDAL/OSGeo, Oracle Spatial, pandas/geopandas y DuckDB. Cada paquete es `*_pckg` con `setup.py` (no `pyproject.toml`). Comentarios y README en catalán o castellano.
 
-Orden de instalación editable en `Dockerfile.dev` (hay que respetarlo):
+Orden de instalación editable en `Dockerfile.dev` (hay que respetarlo; flag `editable_mode=lenient`, no `compat`):
 
 1. `apb_extra_utils_pckg`
 2. `apb_extra_osgeo_utils_pckg`
