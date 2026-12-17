@@ -41,7 +41,7 @@ docker compose run --rm python_packages python -m unittest apb_duckdb_utils_pckg
 
 `python_packages` declara `depends_on` de `db_pg_pyckg` (PostGIS, puerto host `35432`) y `db_ora_pyckg` (Oracle XE, puerto host `35521`). Añade `--no-deps` solo si el módulo no toca esas bases. Los tests son `unittest` bajo `*_pckg/tests/test_*.py`; muchos leen `resources/data` o servicios reales. Empieza por el módulo tocado.
 
-Paquetes, en el orden de editable install de `Dockerfile.dev`: `apb_extra_utils`, `apb_extra_osgeo_utils`, `apb_spatial_utils`, `apb_cx_oracle_spatial`, `apb_pandas_utils`, `apb_duckdb_utils`. Conserva ese orden si añades dependencias cruzadas. Empaquetado con `setup.py`. Publicar: servicio `build_python_packages` y `build_pckg.sh`.
+Paquetes, en el orden de editable install de `Dockerfile.dev`: `apb_extra_utils`, `apb_extra_osgeo_utils`, `apb_spatial_utils`, `apb_cx_oracle_spatial`, `apb_pandas_utils`, `apb_duckdb_utils`. Conserva ese orden si añades dependencias cruzadas. Editables: `--config-setting editable_mode=lenient --no-build-isolation` (no `compat`). Empaquetado con `setup.py`. Publicar: servicio `build_python_packages` y `build_pckg.sh`.
 
 ## Versionado de packages (`setup.py`)
 

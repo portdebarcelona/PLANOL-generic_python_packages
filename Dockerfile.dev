@@ -38,24 +38,24 @@ COPY --chown=$USER_NAME:root ./docs/ ./docs/
 RUN chmod -R u=rwx,g=rwx,o=rx ./docs
 
 COPY --chown=$USER_NAME:root apb_extra_utils_pckg/ ./apb_extra_utils_pckg/
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_extra_utils_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_extra_utils_pckg --no-cache-dir
 
 COPY --chown=$USER_NAME:root ./apb_extra_osgeo_utils_pckg/ ./apb_extra_osgeo_utils_pckg/
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_extra_osgeo_utils_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_extra_osgeo_utils_pckg --no-cache-dir
 
 COPY --chown=$USER_NAME:root ./apb_spatial_utils_pckg/ ./apb_spatial_utils_pckg/
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_spatial_utils_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_spatial_utils_pckg --no-cache-dir
 
 COPY --chown=$USER_NAME:root ./apb_cx_oracle_spatial_pckg/ ./apb_cx_oracle_spatial_pckg/
 # Set env var for package python apb_cx_oracle_spatial
 ENV PATH_INSTANT_CLIENT_ORACLE=$ORACLE_CLIENT_PATH
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_cx_oracle_spatial_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_cx_oracle_spatial_pckg --no-cache-dir
 
 COPY --chown=$USER_NAME:root apb_pandas_utils_pckg/ ./apb_pandas_utils_pckg/
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_pandas_utils_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_pandas_utils_pckg --no-cache-dir
 
 COPY --chown=$USER_NAME:root ./apb_duckdb_utils_pckg/ ./apb_duckdb_utils_pckg/
-RUN pip install  --config-setting editable_mode=compat --no-build-isolation --editable apb_duckdb_utils_pckg --no-cache-dir
+RUN pip install  --config-setting editable_mode=lenient --no-build-isolation --editable apb_duckdb_utils_pckg --no-cache-dir
 # Set extra extensions perinstalled on duckdb
 RUN python -c  \
     "import duckdb; \
